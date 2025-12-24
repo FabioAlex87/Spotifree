@@ -123,11 +123,11 @@ class SpotifyCloneAPITester:
         # 4. GET /api/songs/{id} - get specific song
         if self.uploaded_songs:
             try:
-                song_id = self.uploaded_songs[0]['id']
+                song_id = self.uploaded_songs[0]['_id']  # Use _id field
                 response = self.session.get(f"{self.base_url}/songs/{song_id}")
                 if response.status_code == 200:
                     song = response.json()
-                    if 'id' in song and song['id'] == song_id:
+                    if '_id' in song and song['_id'] == song_id:
                         results["get_single_song"] = True
                         self.log(f"✅ GET /songs/{song_id}: PASSED")
                     else:
@@ -140,7 +140,7 @@ class SpotifyCloneAPITester:
         # 5. PUT /api/songs/{id}/like - toggle like status
         if self.uploaded_songs:
             try:
-                song_id = self.uploaded_songs[0]['id']
+                song_id = self.uploaded_songs[0]['_id']  # Use _id field
                 response = self.session.put(f"{self.base_url}/songs/{song_id}/like")
                 if response.status_code == 200:
                     result = response.json()
