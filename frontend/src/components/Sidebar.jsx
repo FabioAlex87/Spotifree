@@ -83,7 +83,7 @@ const Sidebar = () => {
                 className="bg-zinc-800 border-zinc-700 text-white"
               />
               <Textarea
-                placeholder="Description (optional)"
+                placeholder="Descrição (opcional)"
                 value={playlistDesc}
                 onChange={(e) => setPlaylistDesc(e.target.value)}
                 className="bg-zinc-800 border-zinc-700 text-white"
