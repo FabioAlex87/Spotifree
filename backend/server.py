@@ -182,7 +182,7 @@ async def update_playlist(playlist_id: str, update: PlaylistUpdate):
         )
     
     updated_playlist = await db.playlists.find_one({"_id": ObjectId(playlist_id)})
-    return Playlist(**{**updated_playlist, "_id": str(updated_playlist["_id"])})
+    return Playlist(**{**updated_playlist, "_id": str(updated_playlist["_id"]), "id": str(updated_playlist["_id"])})
 
 @api_router.delete("/playlists/{playlist_id}")
 async def delete_playlist(playlist_id: str):
