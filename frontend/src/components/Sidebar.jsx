@@ -41,7 +41,7 @@ const Sidebar = () => {
           }`}
         >
           <Home className="w-6 h-6" />
-          <span className="font-semibold">Home</span>
+          <span className="font-semibold">Início</span>
         </Link>
         <Link
           to="/search"
