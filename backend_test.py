@@ -195,7 +195,7 @@ class SpotifyCloneAPITester:
             response = self.session.post(f"{self.base_url}/playlists", json=playlist_data)
             if response.status_code == 200:
                 playlist = response.json()
-                if 'id' in playlist and playlist['name'] == playlist_data['name']:
+                if '_id' in playlist and playlist['name'] == playlist_data['name']:  # Use _id field
                     self.created_playlists.append(playlist)
                     results["create_playlist"] = True
                     self.log(f"✅ POST /playlists: PASSED - Created playlist '{playlist['name']}'")
