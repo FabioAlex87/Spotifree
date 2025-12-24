@@ -1,5 +1,8 @@
 import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
-import { mockSongs, mockPlaylists, mockArtists, mockAlbums } from '../mock';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const MusicContext = createContext();
 
@@ -12,10 +15,10 @@ export const useMusicContext = () => {
 };
 
 export const MusicProvider = ({ children }) => {
-  const [songs, setSongs] = useState(mockSongs);
-  const [playlists, setPlaylists] = useState(mockPlaylists);
-  const [artists] = useState(mockArtists);
-  const [albums] = useState(mockAlbums);
+  const [songs, setSongs] = useState([]);
+  const [playlists, setPlaylists] = useState([]);
+  const [artists, setArtists] = useState([]);
+  const [albums, setAlbums] = useState([]);
   const [currentSong, setCurrentSong] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -25,7 +28,52 @@ export const MusicProvider = ({ children }) => {
   const [queueIndex, setQueueIndex] = useState(0);
   const [shuffle, setShuffle] = useState(false);
   const [repeat, setRepeat] = useState('off'); // 'off', 'all', 'one'
+  const [loading, setLoading] = useState(false);
   const audioRef = useRef(new Audio());
+
+  // Fetch initial data
+  useEffect(() => {
+    fetchSongs();
+    fetchPlaylists();
+    fetchAlbums();
+    fetchArtists();
+  }, []);
+
+  const fetchSongs = async () => {
+    try {
+      const response = await axios.get(`${API}/songs`);
+      setSongs(response.data);
+    } catch (error) {
+      console.error('Error fetching songs:', error);
+    }
+  };
+
+  const fetchPlaylists = async () => {
+    try {
+      const response = await axios.get(`${API}/playlists`);
+      setPlaylists(response.data);
+    } catch (error) {
+      console.error('Error fetching playlists:', error);
+    }
+  };
+
+  const fetchAlbums = async () => {
+    try {
+      const response = await axios.get(`${API}/albums`);
+      setAlbums(response.data);
+    } catch (error) {
+      console.error('Error fetching albums:', error);
+    }
+  };
+
+  const fetchArtists = async () => {
+    try {
+      const response = await axios.get(`${API}/artists`);
+      setArtists(response.data);
+    } catch (error) {
+      console.error('Error fetching artists:', error);
+    }
+  };
 
   useEffect(() => {
     const audio = audioRef.current;
