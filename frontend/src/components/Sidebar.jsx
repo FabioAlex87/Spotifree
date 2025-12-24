@@ -77,7 +77,7 @@ const Sidebar = () => {
             </DialogHeader>
             <div className="space-y-4 mt-4">
               <Input
-                placeholder="Playlist name"
+                placeholder="Nome da lista de reprodução"
                 value={playlistName}
                 onChange={(e) => setPlaylistName(e.target.value)}
                 className="bg-zinc-800 border-zinc-700 text-white"
