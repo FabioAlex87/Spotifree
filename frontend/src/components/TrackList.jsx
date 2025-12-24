@@ -12,7 +12,9 @@ const TrackList = ({ tracks, showAlbum = true, showDateAdded = false }) => {
   };
 
   const handlePlayTrack = (track) => {
-    const song = getSongById(track.id) || track;
+    console.log('handlePlayTrack called with:', track);
+    const song = getSongById(track.id || track._id) || track;
+    console.log('Playing song:', song);
     playSong(song, tracks);
   };
 
