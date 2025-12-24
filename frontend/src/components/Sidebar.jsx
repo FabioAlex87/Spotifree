@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Search, Library, Plus, Heart, Music } from 'lucide-react';
+import { Home, Search, Library, Plus, Heart, Music, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useMusicContext } from '../context/MusicContext';
 import { Button } from './ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
@@ -13,6 +13,7 @@ const Sidebar = () => {
   const [playlistName, setPlaylistName] = useState('');
   const [playlistDesc, setPlaylistDesc] = useState('');
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   const isActive = (path) => location.pathname === path;
 
