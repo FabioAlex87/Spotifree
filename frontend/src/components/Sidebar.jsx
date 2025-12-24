@@ -89,7 +89,7 @@ const Sidebar = () => {
                 className="bg-zinc-800 border-zinc-700 text-white"
               />
               <Button onClick={handleCreatePlaylist} className="w-full bg-green-600 hover:bg-green-700">
-                Create
+                Criar
               </Button>
             </div>
           </DialogContent>
