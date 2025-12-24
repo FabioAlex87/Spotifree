@@ -91,7 +91,7 @@ async def get_song(song_id: str):
     song = await db.songs.find_one({"_id": ObjectId(song_id)})
     if not song:
         raise HTTPException(status_code=404, detail="Música não encontrada")
-    return Song(**{**song, "_id": str(song["_id"])})
+    return Song(**{**song, "_id": str(song["_id"]), "id": str(song["_id"])})
 
 @api_router.put("/songs/{song_id}/like")
 async def toggle_like(song_id: str):
