@@ -38,7 +38,7 @@ const AudioPlayer = () => {
         {/* Current Song Info */}
         <div className="flex items-center gap-4 w-80">
           <img
-            src={currentSong.coverArt}
+            src={getCoverUrl(currentSong.coverArt)}
             alt={currentSong.title}
             className="w-14 h-14 rounded object-cover"
           />
