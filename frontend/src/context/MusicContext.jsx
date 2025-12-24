@@ -171,49 +171,79 @@ export const MusicProvider = ({ children }) => {
     setRepeat(modes[nextIndex]);
   };
 
-  const toggleLike = (songId) => {
-    setSongs(prevSongs => 
-      prevSongs.map(s => 
-        s.id === songId ? { ...s, liked: !s.liked } : s
-      )
-    );
+  const toggleLike = async (songId) => {
+    try {
+      const response = await axios.put(`${API}/songs/${songId}/like`);
+      setSongs(prevSongs => 
+        prevSongs.map(s => 
+          s.id === songId ? { ...s, liked: response.data.liked } : s
+        )
+      );
+      // Update current song if it's the one being liked
+      if (currentSong && currentSong.id === songId) {
+        setCurrentSong({ ...currentSong, liked: response.data.liked });
+      }
+    } catch (error) {
+      console.error('Error toggling like:', error);
+    }
   };
 
-  const createPlaylist = (name, description) => {
-    const newPlaylist = {
-      id: `pl${Date.now()}`,
-      name,
-      description,
-      coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
-      songs: [],
-      createdDate: new Date().toISOString().split('T')[0]
-    };
-    setPlaylists([...playlists, newPlaylist]);
-    return newPlaylist;
+  const uploadSongs = async (files) => {
+    setLoading(true);
+    const formData = new FormData();
+    Array.from(files).forEach(file => {
+      formData.append('files', file);
+    });
+
+    try {
+      await axios.post(`${API}/songs/upload`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+      await fetchSongs();
+      await fetchAlbums();
+      await fetchArtists();
+    } catch (error) {
+      console.error('Error uploading songs:', error);
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const addToPlaylist = (playlistId, songId) => {
-    setPlaylists(prevPlaylists =>
-      prevPlaylists.map(pl =>
-        pl.id === playlistId && !pl.songs.includes(songId)
-          ? { ...pl, songs: [...pl.songs, songId] }
-          : pl
-      )
-    );
+  const createPlaylist = async (name, description) => {
+    try {
+      const response = await axios.post(`${API}/playlists`, { name, description });
+      await fetchPlaylists();
+      return response.data;
+    } catch (error) {
+      console.error('Error creating playlist:', error);
+    }
   };
 
-  const removeFromPlaylist = (playlistId, songId) => {
-    setPlaylists(prevPlaylists =>
-      prevPlaylists.map(pl =>
-        pl.id === playlistId
-          ? { ...pl, songs: pl.songs.filter(id => id !== songId) }
-          : pl
-      )
-    );
+  const addToPlaylist = async (playlistId, songId) => {
+    try {
+      await axios.post(`${API}/playlists/${playlistId}/songs/${songId}`);
+      await fetchPlaylists();
+    } catch (error) {
+      console.error('Error adding to playlist:', error);
+    }
   };
 
-  const deletePlaylist = (playlistId) => {
-    setPlaylists(prevPlaylists => prevPlaylists.filter(pl => pl.id !== playlistId));
+  const removeFromPlaylist = async (playlistId, songId) => {
+    try {
+      await axios.delete(`${API}/playlists/${playlistId}/songs/${songId}`);
+      await fetchPlaylists();
+    } catch (error) {
+      console.error('Error removing from playlist:', error);
+    }
+  };
+
+  const deletePlaylist = async (playlistId) => {
+    try {
+      await axios.delete(`${API}/playlists/${playlistId}`);
+      await fetchPlaylists();
+    } catch (error) {
+      console.error('Error deleting playlist:', error);
+    }
   };
 
   const getLikedSongs = () => {
