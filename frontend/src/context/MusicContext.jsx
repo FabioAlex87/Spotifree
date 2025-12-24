@@ -112,13 +112,16 @@ export const MusicProvider = ({ children }) => {
   }, [repeat, queue, queueIndex, volume]);
 
   const playSong = (song, newQueue = null) => {
+    console.log('playSong called with song:', song);
+    console.log('Song audioFile:', song.audioFile);
     if (newQueue) {
       setQueue(newQueue);
-      const index = newQueue.findIndex(s => s.id === song.id);
+      const index = newQueue.findIndex(s => (s.id || s._id) === (song.id || song._id));
       setQueueIndex(index >= 0 ? index : 0);
     }
     setCurrentSong(song);
     const audioUrl = song.audioFile ? `${API}/audio/${song.audioFile}` : '';
+    console.log('Audio URL:', audioUrl);
     audioRef.current.src = audioUrl;
     audioRef.current.play().catch(err => console.log('Play error:', err));
     setIsPlaying(true);
