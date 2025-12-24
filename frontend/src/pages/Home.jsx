@@ -11,7 +11,7 @@ const Home = () => {
   return (
     <div className="flex-1 bg-gradient-to-b from-zinc-800 to-black text-white overflow-y-auto pb-32">
       <div className="p-8">
-        <h1 className="text-4xl font-bold mb-8">Good evening</h1>
+        <h1 className="text-4xl font-bold mb-8">Boa noite</h1>
 
         {/* Recently Played Grid */}
         <div className="grid grid-cols-3 gap-4 mb-12">
@@ -37,7 +37,7 @@ const Home = () => {
         {/* Your Playlists */}
         <div className="mb-12">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold">Your Playlists</h2>
+            <h2 className="text-2xl font-bold">As Suas Listas de Reprodução</h2>
           </div>
           <div className="grid grid-cols-5 gap-6">
             {playlists.map((playlist) => (
@@ -66,7 +66,7 @@ const Home = () => {
         {/* Albums */}
         <div>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold">Albums</h2>
+            <h2 className="text-2xl font-bold">Álbuns</h2>
           </div>
           <div className="grid grid-cols-5 gap-6">
             {albums.map((album) => (

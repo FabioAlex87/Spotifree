@@ -36,7 +36,7 @@ const Search = () => {
           <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-zinc-400 w-5 h-5" />
           <Input
             type="text"
-            placeholder="What do you want to listen to?"
+            placeholder="O que quer ouvir?"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="pl-12 bg-white text-black placeholder:text-zinc-600 h-12 rounded-full border-none"
@@ -48,7 +48,7 @@ const Search = () => {
             {/* Songs */}
             {filteredSongs.length > 0 && (
               <div className="mb-8">
-                <h2 className="text-2xl font-bold mb-4">Songs</h2>
+                <h2 className="text-2xl font-bold mb-4">Músicas</h2>
                 <TrackList tracks={filteredSongs} />
               </div>
             )}
@@ -56,7 +56,7 @@ const Search = () => {
             {/* Playlists */}
             {filteredPlaylists.length > 0 && (
               <div className="mb-8">
-                <h2 className="text-2xl font-bold mb-4">Playlists</h2>
+                <h2 className="text-2xl font-bold mb-4">Listas de Reprodução</h2>
                 <div className="grid grid-cols-5 gap-6">
                   {filteredPlaylists.map((playlist) => (
                     <div
@@ -80,7 +80,7 @@ const Search = () => {
             {/* Albums */}
             {filteredAlbums.length > 0 && (
               <div className="mb-8">
-                <h2 className="text-2xl font-bold mb-4">Albums</h2>
+                <h2 className="text-2xl font-bold mb-4">Álbuns</h2>
                 <div className="grid grid-cols-5 gap-6">
                   {filteredAlbums.map((album) => (
                     <div
@@ -104,7 +104,7 @@ const Search = () => {
             {/* Artists */}
             {filteredArtists.length > 0 && (
               <div className="mb-8">
-                <h2 className="text-2xl font-bold mb-4">Artists</h2>
+                <h2 className="text-2xl font-bold mb-4">Artistas</h2>
                 <div className="grid grid-cols-5 gap-6">
                   {filteredArtists.map((artist) => (
                     <div
@@ -118,7 +118,7 @@ const Search = () => {
                         className="w-full aspect-square object-cover rounded-full mb-4"
                       />
                       <h3 className="font-semibold truncate">{artist.name}</h3>
-                      <p className="text-sm text-zinc-400">Artist</p>
+                      <p className="text-sm text-zinc-400">Artista</p>
                     </div>
                   ))}
                 </div>
@@ -130,14 +130,14 @@ const Search = () => {
               filteredAlbums.length === 0 &&
               filteredArtists.length === 0 && (
                 <div className="text-center text-zinc-400 mt-12">
-                  <p className="text-xl">No results found for "{query}"</p>
+                  <p className="text-xl">Sem resultados para "{query}"</p>
                 </div>
               )}
           </>
         ) : (
           <div className="text-center text-zinc-400 mt-12">
             <SearchIcon className="w-16 h-16 mx-auto mb-4" />
-            <p className="text-xl">Start typing to search</p>
+            <p className="text-xl">Comece a escrever para pesquisar</p>
           </div>
         )}
       </div>

@@ -12,21 +12,21 @@ const Library = () => {
   return (
     <div className="flex-1 bg-gradient-to-b from-zinc-800 to-black text-white overflow-y-auto pb-32">
       <div className="p-8">
-        <h1 className="text-4xl font-bold mb-8">Your Library</h1>
+        <h1 className="text-4xl font-bold mb-8">A Sua Biblioteca</h1>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="bg-zinc-900 mb-8">
             <TabsTrigger value="songs" className="data-[state=active]:bg-zinc-700">
-              Songs ({songs.length})
+              Músicas ({songs.length})
             </TabsTrigger>
             <TabsTrigger value="playlists" className="data-[state=active]:bg-zinc-700">
-              Playlists ({playlists.length})
+              Listas de Reprodução ({playlists.length})
             </TabsTrigger>
             <TabsTrigger value="albums" className="data-[state=active]:bg-zinc-700">
-              Albums ({albums.length})
+              Álbuns ({albums.length})
             </TabsTrigger>
             <TabsTrigger value="artists" className="data-[state=active]:bg-zinc-700">
-              Artists ({artists.length})
+              Artistas ({artists.length})
             </TabsTrigger>
           </TabsList>
 
@@ -37,7 +37,7 @@ const Library = () => {
                 className="bg-green-600 hover:bg-green-700"
               >
                 <Music2 className="w-4 h-4 mr-2" />
-                Upload Songs
+                Carregar Músicas
               </Button>
               <input
                 id="file-upload"
@@ -120,7 +120,7 @@ const Library = () => {
                     </button>
                   </div>
                   <h3 className="font-semibold text-center truncate">{artist.name}</h3>
-                  <p className="text-sm text-zinc-400 text-center">Artist</p>
+                  <p className="text-sm text-zinc-400 text-center">Artista</p>
                 </div>
               ))}
             </div>
