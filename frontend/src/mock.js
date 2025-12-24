@@ -61,24 +61,24 @@ export const mockSongs = [
 export const mockPlaylists = [
   {
     id: 'pl1',
-    name: 'My Favorites',
-    description: 'My top picks',
+    name: 'Os Meus Favoritos',
+    description: 'As minhas melhores escolhas',
     coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
     songs: ['1', '2', '4'],
     createdDate: '2024-01-01'
   },
   {
     id: 'pl2',
-    name: 'Workout Mix',
-    description: 'High energy tracks',
+    name: 'Treino Intenso',
+    description: 'Músicas com energia',
     coverArt: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
     songs: ['3', '5'],
     createdDate: '2024-02-01'
   },
   {
     id: 'pl3',
-    name: 'Chill Vibes',
-    description: 'Relaxing tunes',
+    name: 'Momentos Calmos',
+    description: 'Para relaxar',
     coverArt: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop',
     songs: ['2', '3'],
     createdDate: '2024-03-01'
