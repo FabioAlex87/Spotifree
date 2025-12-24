@@ -4,7 +4,7 @@ import { useMusicContext } from '../context/MusicContext';
 import TrackList from '../components/TrackList';
 
 const Home = () => {
-  const { songs, playlists, albums, playSong } = useMusicContext();
+  const { songs, playlists, albums, playSong, getCoverUrl } = useMusicContext();
 
   const recentlyPlayed = songs.slice(0, 6);
 
@@ -22,7 +22,7 @@ const Home = () => {
               onClick={() => playSong(song, songs)}
             >
               <img
-                src={song.coverArt}
+                src={getCoverUrl(song.coverArt)}
                 alt={song.title}
                 className="w-20 h-20 object-cover"
               />
@@ -48,7 +48,7 @@ const Home = () => {
               >
                 <div className="relative mb-4">
                   <img
-                    src={playlist.coverArt}
+                    src={getCoverUrl(playlist.coverArt)}
                     alt={playlist.name}
                     className="w-full aspect-square object-cover rounded-md shadow-lg"
                   />
@@ -77,7 +77,7 @@ const Home = () => {
               >
                 <div className="relative mb-4">
                   <img
-                    src={album.coverArt}
+                    src={getCoverUrl(album.coverArt)}
                     alt={album.name}
                     className="w-full aspect-square object-cover rounded-md shadow-lg"
                   />
