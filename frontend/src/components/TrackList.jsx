@@ -21,9 +21,9 @@ const TrackList = ({ tracks, showAlbum = true, showDateAdded = false }) => {
       {/* Table Header */}
       <div className="grid grid-cols-12 gap-4 px-4 py-2 border-b border-zinc-800 text-zinc-400 text-sm">
         <div className="col-span-1 text-center">#</div>
-        <div className="col-span-5">Title</div>
-        {showAlbum && <div className="col-span-3">Album</div>}
-        {showDateAdded && <div className="col-span-2">Date Added</div>}
+        <div className="col-span-5">Título</div>
+        {showAlbum && <div className="col-span-3">Álbum</div>}
+        {showDateAdded && <div className="col-span-2">Data de Adição</div>}
         <div className="col-span-1 flex justify-center">
           <Heart className="w-4 h-4" />
         </div>

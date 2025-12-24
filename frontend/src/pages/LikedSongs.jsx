@@ -13,7 +13,7 @@ const LikedSongs = () => {
     const hours = Math.floor(seconds / 3600);
     const mins = Math.floor((seconds % 3600) / 60);
     if (hours > 0) {
-      return `${hours} hr ${mins} min`;
+      return `${hours} h ${mins} min`;
     }
     return `${mins} min`;
   };
@@ -27,10 +27,10 @@ const LikedSongs = () => {
             <Heart className="w-24 h-24 fill-white text-white" />
           </div>
           <div className="flex-1">
-            <p className="text-sm font-semibold mb-2">PLAYLIST</p>
-            <h1 className="text-7xl font-bold mb-6">Liked Songs</h1>
+            <p className="text-sm font-semibold mb-2">LISTA DE REPRODUÇÃO</p>
+            <h1 className="text-7xl font-bold mb-6">Músicas Favoritas</h1>
             <div className="flex items-center gap-2 text-sm">
-              <span>{likedSongs.length} songs</span>
+              <span>{likedSongs.length} músicas</span>
               {likedSongs.length > 0 && (
                 <>
                   <span>•</span>
@@ -59,8 +59,8 @@ const LikedSongs = () => {
           <TrackList tracks={likedSongs} showDateAdded={true} />
         ) : (
           <div className="text-center py-12">
-            <p className="text-zinc-400 text-lg">No liked songs yet</p>
-            <p className="text-zinc-500 text-sm mt-2">Songs you like will appear here</p>
+            <p className="text-zinc-400 text-lg">Ainda não tem músicas favoritas</p>
+            <p className="text-zinc-500 text-sm mt-2">As músicas que gostar aparecerão aqui</p>
           </div>
         )}
       </div>

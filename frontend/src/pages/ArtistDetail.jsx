@@ -14,7 +14,7 @@ const ArtistDetail = () => {
   if (!artist) {
     return (
       <div className="flex-1 bg-black text-white flex items-center justify-center">
-        <p className="text-xl text-zinc-400">Artist not found</p>
+        <p className="text-xl text-zinc-400">Artista não encontrado</p>
       </div>
     );
   }
@@ -32,9 +32,9 @@ const ArtistDetail = () => {
             className="w-56 h-56 rounded-full shadow-2xl object-cover"
           />
           <div className="flex-1">
-            <p className="text-sm font-semibold mb-2">ARTIST</p>
+            <p className="text-sm font-semibold mb-2">ARTISTA</p>
             <h1 className="text-7xl font-bold mb-6">{artist.name}</h1>
-            <p className="text-zinc-400">{artistSongs.length} songs</p>
+            <p className="text-zinc-400">{artistSongs.length} músicas</p>
           </div>
         </div>
       </div>
@@ -51,7 +51,7 @@ const ArtistDetail = () => {
 
       {/* Popular Songs */}
       <div className="px-8 py-4">
-        <h2 className="text-2xl font-bold mb-6">Popular</h2>
+        <h2 className="text-2xl font-bold mb-6">Populares</h2>
         <TrackList tracks={artistSongs} />
       </div>
     </div>

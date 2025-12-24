@@ -14,7 +14,7 @@ const AlbumDetail = () => {
   if (!album) {
     return (
       <div className="flex-1 bg-black text-white flex items-center justify-center">
-        <p className="text-xl text-zinc-400">Album not found</p>
+        <p className="text-xl text-zinc-400">Álbum não encontrado</p>
       </div>
     );
   }
@@ -26,7 +26,7 @@ const AlbumDetail = () => {
     const hours = Math.floor(seconds / 3600);
     const mins = Math.floor((seconds % 3600) / 60);
     if (hours > 0) {
-      return `${hours} hr ${mins} min`;
+      return `${hours} h ${mins} min`;
     }
     return `${mins} min`;
   };
@@ -42,14 +42,14 @@ const AlbumDetail = () => {
             className="w-56 h-56 rounded shadow-2xl object-cover"
           />
           <div className="flex-1">
-            <p className="text-sm font-semibold mb-2">ALBUM</p>
+            <p className="text-sm font-semibold mb-2">ÁLBUM</p>
             <h1 className="text-7xl font-bold mb-6">{album.name}</h1>
             <div className="flex items-center gap-2">
               <span className="font-semibold">{album.artist}</span>
               <span>•</span>
               <span className="text-zinc-400">{album.releaseDate}</span>
               <span>•</span>
-              <span className="text-zinc-400">{albumSongs.length} songs</span>
+              <span className="text-zinc-400">{albumSongs.length} músicas</span>
               <span>•</span>
               <span className="text-zinc-400">{formatDuration(totalDuration)}</span>
             </div>

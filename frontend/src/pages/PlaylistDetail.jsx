@@ -14,7 +14,7 @@ const PlaylistDetail = () => {
   if (!playlist) {
     return (
       <div className="flex-1 bg-black text-white flex items-center justify-center">
-        <p className="text-xl text-zinc-400">Playlist not found</p>
+        <p className="text-xl text-zinc-400">Lista de reprodução não encontrada</p>
       </div>
     );
   }
@@ -28,7 +28,7 @@ const PlaylistDetail = () => {
     const hours = Math.floor(seconds / 3600);
     const mins = Math.floor((seconds % 3600) / 60);
     if (hours > 0) {
-      return `${hours} hr ${mins} min`;
+      return `${hours} h ${mins} min`;
     }
     return `${mins} min`;
   };
@@ -44,11 +44,11 @@ const PlaylistDetail = () => {
             className="w-56 h-56 rounded shadow-2xl object-cover"
           />
           <div className="flex-1">
-            <p className="text-sm font-semibold mb-2">PLAYLIST</p>
+            <p className="text-sm font-semibold mb-2">LISTA DE REPRODUÇÃO</p>
             <h1 className="text-7xl font-bold mb-6">{playlist.name}</h1>
             <p className="text-zinc-300 mb-4">{playlist.description}</p>
             <div className="flex items-center gap-2 text-sm">
-              <span>{playlistSongs.length} songs</span>
+              <span>{playlistSongs.length} músicas</span>
               <span>•</span>
               <span className="text-zinc-400">{formatDuration(totalDuration)}</span>
             </div>
@@ -79,7 +79,7 @@ const PlaylistDetail = () => {
           <TrackList tracks={playlistSongs} showDateAdded={true} />
         ) : (
           <div className="text-center py-12">
-            <p className="text-zinc-400 text-lg">This playlist is empty</p>
+            <p className="text-zinc-400 text-lg">Esta lista de reprodução está vazia</p>
           </div>
         )}
       </div>
