@@ -142,7 +142,6 @@ async def create_playlist(playlist: PlaylistCreate):
     playlist_data = playlist.dict()
     playlist_data["songs"] = []
     playlist_data["coverArt"] = None
-    playlist_data["createdDate"] = PlaylistCreate(name=playlist.name).createdDate if hasattr(PlaylistCreate(name=playlist.name), 'createdDate') else ""
     
     # Use first song's cover as playlist cover if available
     from datetime import datetime
@@ -150,6 +149,7 @@ async def create_playlist(playlist: PlaylistCreate):
     
     result = await db.playlists.insert_one(playlist_data)
     playlist_data["_id"] = str(result.inserted_id)
+    playlist_data["id"] = str(result.inserted_id)
     return Playlist(**playlist_data)
 
 @api_router.get("/playlists", response_model=List[Playlist])
