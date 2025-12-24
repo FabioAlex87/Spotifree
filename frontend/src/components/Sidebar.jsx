@@ -102,7 +102,7 @@ const Sidebar = () => {
           }`}
         >
           <Heart className="w-6 h-6 fill-purple-600 text-purple-600" />
-          <span className="font-semibold">Liked Songs</span>
+          <span className="font-semibold">Músicas Favoritas</span>
         </Link>
       </div>
 
