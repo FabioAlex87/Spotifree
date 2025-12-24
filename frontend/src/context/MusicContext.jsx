@@ -254,6 +254,10 @@ export const MusicProvider = ({ children }) => {
     return songs.find(song => song.id === id);
   };
 
+  const getCoverUrl = (coverArt) => {
+    return coverArt ? `${API}/covers/${coverArt}` : 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop';
+  };
+
   const value = {
     songs,
     playlists,
@@ -267,6 +271,7 @@ export const MusicProvider = ({ children }) => {
     queue,
     shuffle,
     repeat,
+    loading,
     playSong,
     togglePlay,
     playNext,
@@ -276,12 +281,16 @@ export const MusicProvider = ({ children }) => {
     toggleShuffle,
     toggleRepeat,
     toggleLike,
+    uploadSongs,
     createPlaylist,
     addToPlaylist,
     removeFromPlaylist,
     deletePlaylist,
     getLikedSongs,
     getSongById,
+    getCoverUrl,
+    fetchSongs,
+    fetchPlaylists,
     setSongs
   };
 
