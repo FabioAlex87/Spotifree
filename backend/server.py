@@ -318,8 +318,8 @@ async def search(q: str):
     filtered_artists = [a for a in all_artists if query in a.name.lower()]
     
     return {
-        "songs": [Song(**{**s, "_id": str(s["_id"])}) for s in songs],
-        "playlists": [Playlist(**{**p, "_id": str(p["_id"])}) for p in playlists],
+        "songs": [Song(**{**s, "_id": str(s["_id"]), "id": str(s["_id"])}) for s in songs],
+        "playlists": [Playlist(**{**p, "_id": str(p["_id"]), "id": str(p["_id"])}) for p in playlists],
         "albums": filtered_albums,
         "artists": filtered_artists
     }
