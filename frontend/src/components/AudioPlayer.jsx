@@ -19,7 +19,8 @@ const AudioPlayer = () => {
     changeVolume,
     toggleShuffle,
     toggleRepeat,
-    toggleLike
+    toggleLike,
+    getCoverUrl
   } = useMusicContext();
 
   const formatTime = (seconds) => {
