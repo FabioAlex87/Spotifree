@@ -332,7 +332,14 @@ async def serve_audio(filename: str):
     file_path = os.path.join(AUDIO_DIR, filename)
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail="Ficheiro de áudio não encontrado")
-    return FileResponse(file_path, media_type="audio/mpeg")
+    return FileResponse(
+        file_path, 
+        media_type="audio/mpeg",
+        headers={
+            "Accept-Ranges": "bytes",
+            "Content-Disposition": f'inline; filename="{filename}"'
+        }
+    )
 
 @api_router.get("/covers/{filename}")
 async def serve_cover(filename: str):
