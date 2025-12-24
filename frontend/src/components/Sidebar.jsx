@@ -59,7 +59,7 @@ const Sidebar = () => {
           }`}
         >
           <Library className="w-6 h-6" />
-          <span className="font-semibold">Your Library</span>
+          <span className="font-semibold">A Sua Biblioteca</span>
         </Link>
       </nav>
 
