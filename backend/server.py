@@ -156,7 +156,7 @@ async def create_playlist(playlist: PlaylistCreate):
 async def get_playlists():
     """Get all playlists"""
     playlists = await db.playlists.find().to_list(1000)
-    return [Playlist(**{**pl, "_id": str(pl["_id"])}) for pl in playlists]
+    return [Playlist(**{**pl, "_id": str(pl["_id"]), "id": str(pl["_id"])}) for pl in playlists]
 
 @api_router.get("/playlists/{playlist_id}", response_model=Playlist)
 async def get_playlist(playlist_id: str):
