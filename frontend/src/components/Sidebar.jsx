@@ -68,7 +68,7 @@ const Sidebar = () => {
           <DialogTrigger asChild>
             <button className="flex items-center gap-4 px-3 py-2 text-zinc-400 hover:text-white transition-colors w-full">
               <Plus className="w-6 h-6" />
-              <span className="font-semibold">Create Playlist</span>
+              <span className="font-semibold">Criar Lista de Reprodução</span>
             </button>
           </DialogTrigger>
           <DialogContent className="bg-zinc-900 text-white border-zinc-800">
