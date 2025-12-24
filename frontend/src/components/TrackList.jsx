@@ -3,7 +3,7 @@ import { Play, Heart, MoreHorizontal, Clock } from 'lucide-react';
 import { useMusicContext } from '../context/MusicContext';
 
 const TrackList = ({ tracks, showAlbum = true, showDateAdded = false }) => {
-  const { playSong, toggleLike, getSongById } = useMusicContext();
+  const { playSong, toggleLike, getSongById, getCoverUrl } = useMusicContext();
 
   const formatDuration = (seconds) => {
     const mins = Math.floor(seconds / 60);
