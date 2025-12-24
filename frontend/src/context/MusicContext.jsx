@@ -42,7 +42,12 @@ export const MusicProvider = ({ children }) => {
   const fetchSongs = async () => {
     try {
       const response = await axios.get(`${API}/songs`);
-      setSongs(response.data);
+      // Map _id to id for consistency
+      const songsWithId = response.data.map(song => ({
+        ...song,
+        id: song._id || song.id
+      }));
+      setSongs(songsWithId);
     } catch (error) {
       console.error('Error fetching songs:', error);
     }
@@ -51,7 +56,12 @@ export const MusicProvider = ({ children }) => {
   const fetchPlaylists = async () => {
     try {
       const response = await axios.get(`${API}/playlists`);
-      setPlaylists(response.data);
+      // Map _id to id for consistency
+      const playlistsWithId = response.data.map(pl => ({
+        ...pl,
+        id: pl._id || pl.id
+      }));
+      setPlaylists(playlistsWithId);
     } catch (error) {
       console.error('Error fetching playlists:', error);
     }
