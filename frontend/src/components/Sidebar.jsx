@@ -73,7 +73,7 @@ const Sidebar = () => {
           </DialogTrigger>
           <DialogContent className="bg-zinc-900 text-white border-zinc-800">
             <DialogHeader>
-              <DialogTitle>Create New Playlist</DialogTitle>
+              <DialogTitle>Criar Nova Lista de Reprodução</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 mt-4">
               <Input
