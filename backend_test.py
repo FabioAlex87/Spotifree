@@ -225,11 +225,11 @@ class SpotifyCloneAPITester:
         # 3. GET /api/playlists/{id} - get specific playlist
         if self.created_playlists:
             try:
-                playlist_id = self.created_playlists[0]['id']
+                playlist_id = self.created_playlists[0]['_id']  # Use _id field
                 response = self.session.get(f"{self.base_url}/playlists/{playlist_id}")
                 if response.status_code == 200:
                     playlist = response.json()
-                    if 'id' in playlist and playlist['id'] == playlist_id:
+                    if '_id' in playlist and playlist['_id'] == playlist_id:
                         results["get_single_playlist"] = True
                         self.log(f"✅ GET /playlists/{playlist_id}: PASSED")
                     else:
@@ -242,8 +242,8 @@ class SpotifyCloneAPITester:
         # 4. POST /api/playlists/{id}/songs/{songId} - add song to playlist
         if self.created_playlists and self.uploaded_songs:
             try:
-                playlist_id = self.created_playlists[0]['id']
-                song_id = self.uploaded_songs[0]['id']
+                playlist_id = self.created_playlists[0]['_id']  # Use _id field
+                song_id = self.uploaded_songs[0]['_id']  # Use _id field
                 response = self.session.post(f"{self.base_url}/playlists/{playlist_id}/songs/{song_id}")
                 if response.status_code == 200:
                     result = response.json()
@@ -260,8 +260,8 @@ class SpotifyCloneAPITester:
         # 5. DELETE /api/playlists/{id}/songs/{songId} - remove song from playlist
         if self.created_playlists and self.uploaded_songs:
             try:
-                playlist_id = self.created_playlists[0]['id']
-                song_id = self.uploaded_songs[0]['id']
+                playlist_id = self.created_playlists[0]['_id']  # Use _id field
+                song_id = self.uploaded_songs[0]['_id']  # Use _id field
                 response = self.session.delete(f"{self.base_url}/playlists/{playlist_id}/songs/{song_id}")
                 if response.status_code == 200:
                     result = response.json()
@@ -278,7 +278,7 @@ class SpotifyCloneAPITester:
         # 6. PUT /api/playlists/{id} - update playlist
         if self.created_playlists:
             try:
-                playlist_id = self.created_playlists[0]['id']
+                playlist_id = self.created_playlists[0]['_id']  # Use _id field
                 update_data = {
                     "name": "Lista Atualizada",
                     "description": "Descrição atualizada nos testes"
@@ -299,7 +299,7 @@ class SpotifyCloneAPITester:
         # 7. DELETE /api/playlists/{id} - delete playlist (keep one for other tests)
         if len(self.created_playlists) > 1:
             try:
-                playlist_id = self.created_playlists[-1]['id']  # Delete the last one
+                playlist_id = self.created_playlists[-1]['_id']  # Delete the last one, use _id field
                 response = self.session.delete(f"{self.base_url}/playlists/{playlist_id}")
                 if response.status_code == 200:
                     result = response.json()
@@ -320,7 +320,7 @@ class SpotifyCloneAPITester:
                 response = self.session.post(f"{self.base_url}/playlists", json=playlist_data)
                 if response.status_code == 200:
                     playlist = response.json()
-                    playlist_id = playlist['id']
+                    playlist_id = playlist['_id']  # Use _id field
                     
                     # Now delete it
                     response = self.session.delete(f"{self.base_url}/playlists/{playlist_id}")
