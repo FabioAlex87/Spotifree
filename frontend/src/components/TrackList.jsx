@@ -53,7 +53,7 @@ const TrackList = ({ tracks, showAlbum = true, showDateAdded = false }) => {
               </div>
               <div className="col-span-5 flex items-center gap-3">
                 <img
-                  src={track.coverArt}
+                  src={getCoverUrl(track.coverArt)}
                   alt={track.title}
                   className="w-10 h-10 rounded object-cover"
                 />
