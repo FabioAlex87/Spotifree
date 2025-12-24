@@ -99,7 +99,7 @@ export const MusicProvider = ({ children }) => {
       audio.removeEventListener('loadedmetadata', updateDuration);
       audio.removeEventListener('ended', handleEnded);
     };
-  }, [repeat, queue, queueIndex]);
+  }, [repeat, queue, queueIndex, volume]);
 
   const playSong = (song, newQueue = null) => {
     if (newQueue) {
@@ -108,7 +108,8 @@ export const MusicProvider = ({ children }) => {
       setQueueIndex(index >= 0 ? index : 0);
     }
     setCurrentSong(song);
-    audioRef.current.src = song.audioUrl || '';
+    const audioUrl = song.audioFile ? `${API}/audio/${song.audioFile}` : '';
+    audioRef.current.src = audioUrl;
     audioRef.current.play().catch(err => console.log('Play error:', err));
     setIsPlaying(true);
   };
