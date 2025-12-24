@@ -6,8 +6,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 import TrackList from '../components/TrackList';
 
 const Library = () => {
-  const { songs, playlists, albums, artists, playSong } = useMusicContext();
+  const { songs, playlists, albums, artists, uploadSongs, loading, getCoverUrl } = useMusicContext();
   const [activeTab, setActiveTab] = useState('songs');
+
+  const handleFileUpload = async (e) => {
+    const files = e.target.files;
+    if (files && files.length > 0) {
+      await uploadSongs(files);
+    }
+  };
 
   return (
     <div className="flex-1 bg-gradient-to-b from-zinc-800 to-black text-white overflow-y-auto pb-32">
@@ -35,9 +42,10 @@ const Library = () => {
               <Button
                 onClick={() => document.getElementById('file-upload').click()}
                 className="bg-green-600 hover:bg-green-700"
+                disabled={loading}
               >
                 <Music2 className="w-4 h-4 mr-2" />
-                Carregar Músicas
+                {loading ? 'A carregar...' : 'Carregar Músicas'}
               </Button>
               <input
                 id="file-upload"
@@ -45,10 +53,18 @@ const Library = () => {
                 accept="audio/mp3,audio/mpeg"
                 multiple
                 className="hidden"
-                onChange={(e) => console.log('Files selected:', e.target.files)}
+                onChange={handleFileUpload}
               />
             </div>
-            <TrackList tracks={songs} showDateAdded={true} />
+            {songs.length > 0 ? (
+              <TrackList tracks={songs} showDateAdded={true} />
+            ) : (
+              <div className="text-center py-12 text-zinc-400">
+                <Music2 className="w-16 h-16 mx-auto mb-4" />
+                <p className="text-xl">Ainda não tem músicas</p>
+                <p className="text-sm mt-2">Carregue ficheiros MP3 para começar</p>
+              </div>
+            )}
           </TabsContent>
 
           <TabsContent value="playlists">
@@ -61,7 +77,7 @@ const Library = () => {
                 >
                   <div className="relative mb-4">
                     <img
-                      src={playlist.coverArt}
+                      src={getCoverUrl(playlist.coverArt)}
                       alt={playlist.name}
                       className="w-full aspect-square object-cover rounded-md"
                     />
@@ -86,7 +102,7 @@ const Library = () => {
                 >
                   <div className="relative mb-4">
                     <img
-                      src={album.coverArt}
+                      src={getCoverUrl(album.coverArt)}
                       alt={album.name}
                       className="w-full aspect-square object-cover rounded-md"
                     />
@@ -111,7 +127,7 @@ const Library = () => {
                 >
                   <div className="relative mb-4">
                     <img
-                      src={artist.coverArt}
+                      src={getCoverUrl(artist.coverArt)}
                       alt={artist.name}
                       className="w-full aspect-square object-cover rounded-full"
                     />
