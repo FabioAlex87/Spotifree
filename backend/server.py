@@ -83,7 +83,7 @@ async def upload_songs(files: List[UploadFile] = File(...)):
 async def get_songs():
     """Get all songs"""
     songs = await db.songs.find().to_list(1000)
-    return [Song(**{**song, "_id": str(song["_id"])}) for song in songs]
+    return [Song(**{**song, "_id": str(song["_id"]), "id": str(song["_id"])}) for song in songs]
 
 @api_router.get("/songs/{song_id}", response_model=Song)
 async def get_song(song_id: str):
