@@ -127,12 +127,12 @@ const Sidebar = () => {
           {/* Playlists */}
           <div className="mt-4 px-3 flex-1 overflow-y-auto">
             <div className="space-y-2">
-              {playlists.map((playlist) => (
+              {playlists && playlists.map((playlist) => (
                 <Link
-                  key={playlist.id}
-                  to={`/playlist/${playlist.id}`}
+                  key={playlist.id || playlist._id}
+                  to={`/playlist/${playlist.id || playlist._id}`}
                   className={`block px-3 py-2 rounded-md transition-colors ${
-                    isActive(`/playlist/${playlist.id}`)
+                    isActive(`/playlist/${playlist.id || playlist._id}`)
                       ? 'bg-zinc-800 text-white'
                       : 'text-zinc-400 hover:text-white'
                   }`}
