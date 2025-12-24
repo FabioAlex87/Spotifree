@@ -88,19 +88,19 @@ export const mockPlaylists = [
 export const mockArtists = [
   {
     id: 'ar1',
-    name: 'Artist One',
+    name: 'Mariana Silva',
     coverArt: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
     songs: ['1', '3']
   },
   {
     id: 'ar2',
-    name: 'Artist Two',
+    name: 'João Santos',
     coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
     songs: ['2', '5']
   },
   {
     id: 'ar3',
-    name: 'Artist Three',
+    name: 'Carlos Rodrigues',
     coverArt: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop',
     songs: ['4']
   }
@@ -109,32 +109,32 @@ export const mockArtists = [
 export const mockAlbums = [
   {
     id: 'alb1',
-    name: 'Album Alpha',
-    artist: 'Artist One',
+    name: 'Alma Portuguesa',
+    artist: 'Mariana Silva',
     coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
     songs: ['1', '3'],
     releaseDate: '2024-01-01'
   },
   {
     id: 'alb2',
-    name: 'Album Beta',
-    artist: 'Artist Two',
+    name: 'Memórias da Cidade',
+    artist: 'João Santos',
     coverArt: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
     songs: ['2'],
     releaseDate: '2024-02-01'
   },
   {
     id: 'alb3',
-    name: 'Album Gamma',
-    artist: 'Artist Three',
+    name: 'Viagens',
+    artist: 'Carlos Rodrigues',
     coverArt: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop',
     songs: ['4'],
     releaseDate: '2024-03-01'
   },
   {
     id: 'alb4',
-    name: 'Album Delta',
-    artist: 'Artist Two',
+    name: 'Sentimentos',
+    artist: 'João Santos',
     coverArt: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=300&h=300&fit=crop',
     songs: ['5'],
     releaseDate: '2024-02-15'
