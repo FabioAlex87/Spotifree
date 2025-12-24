@@ -415,9 +415,11 @@ class SpotifyCloneAPITester:
         
         self.log("=== TESTING ERROR HANDLING ===")
         
-        # Test invalid song ID
+        # Test invalid song ID (use valid ObjectId format but non-existent)
         try:
-            response = self.session.get(f"{self.base_url}/songs/invalid_id_123")
+            from bson import ObjectId
+            fake_song_id = str(ObjectId())
+            response = self.session.get(f"{self.base_url}/songs/{fake_song_id}")
             if response.status_code == 404:
                 results["invalid_song_id"] = True
                 self.log("✅ Invalid Song ID: PASSED - Returns 404")
@@ -426,9 +428,11 @@ class SpotifyCloneAPITester:
         except Exception as e:
             self.log(f"❌ Invalid Song ID: FAILED - {str(e)}")
             
-        # Test invalid playlist ID
+        # Test invalid playlist ID (use valid ObjectId format but non-existent)
         try:
-            response = self.session.get(f"{self.base_url}/playlists/invalid_id_123")
+            from bson import ObjectId
+            fake_playlist_id = str(ObjectId())
+            response = self.session.get(f"{self.base_url}/playlists/{fake_playlist_id}")
             if response.status_code == 404:
                 results["invalid_playlist_id"] = True
                 self.log("✅ Invalid Playlist ID: PASSED - Returns 404")
