@@ -50,7 +50,7 @@ const Sidebar = () => {
           }`}
         >
           <Search className="w-6 h-6" />
-          <span className="font-semibold">Search</span>
+          <span className="font-semibold">Pesquisar</span>
         </Link>
         <Link
           to="/library"
