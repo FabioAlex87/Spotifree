@@ -1,0 +1,210 @@
+import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
+import { mockSongs, mockPlaylists, mockArtists, mockAlbums } from '../mock';
+
+const MusicContext = createContext();
+
+export const useMusicContext = () => {
+  const context = useContext(MusicContext);
+  if (!context) {
+    throw new Error('useMusicContext must be used within MusicProvider');
+  }
+  return context;
+};
+
+export const MusicProvider = ({ children }) => {
+  const [songs, setSongs] = useState(mockSongs);
+  const [playlists, setPlaylists] = useState(mockPlaylists);
+  const [artists] = useState(mockArtists);
+  const [albums] = useState(mockAlbums);
+  const [currentSong, setCurrentSong] = useState(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(0.7);
+  const [queue, setQueue] = useState([]);
+  const [queueIndex, setQueueIndex] = useState(0);
+  const [shuffle, setShuffle] = useState(false);
+  const [repeat, setRepeat] = useState('off'); // 'off', 'all', 'one'
+  const audioRef = useRef(new Audio());
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    audio.volume = volume;
+
+    const updateTime = () => setCurrentTime(audio.currentTime);
+    const updateDuration = () => setDuration(audio.duration);
+    const handleEnded = () => {
+      if (repeat === 'one') {
+        audio.currentTime = 0;
+        audio.play();
+      } else {
+        playNext();
+      }
+    };
+
+    audio.addEventListener('timeupdate', updateTime);
+    audio.addEventListener('loadedmetadata', updateDuration);
+    audio.addEventListener('ended', handleEnded);
+
+    return () => {
+      audio.removeEventListener('timeupdate', updateTime);
+      audio.removeEventListener('loadedmetadata', updateDuration);
+      audio.removeEventListener('ended', handleEnded);
+    };
+  }, [repeat, queue, queueIndex]);
+
+  const playSong = (song, newQueue = null) => {
+    if (newQueue) {
+      setQueue(newQueue);
+      const index = newQueue.findIndex(s => s.id === song.id);
+      setQueueIndex(index >= 0 ? index : 0);
+    }
+    setCurrentSong(song);
+    audioRef.current.src = song.audioUrl || '';
+    audioRef.current.play().catch(err => console.log('Play error:', err));
+    setIsPlaying(true);
+  };
+
+  const togglePlay = () => {
+    if (isPlaying) {
+      audioRef.current.pause();
+    } else {
+      audioRef.current.play().catch(err => console.log('Play error:', err));
+    }
+    setIsPlaying(!isPlaying);
+  };
+
+  const playNext = () => {
+    if (queue.length === 0) return;
+    let nextIndex = queueIndex + 1;
+    if (nextIndex >= queue.length) {
+      if (repeat === 'all') {
+        nextIndex = 0;
+      } else {
+        setIsPlaying(false);
+        return;
+      }
+    }
+    setQueueIndex(nextIndex);
+    playSong(queue[nextIndex]);
+  };
+
+  const playPrevious = () => {
+    if (queue.length === 0) return;
+    if (currentTime > 3) {
+      audioRef.current.currentTime = 0;
+    } else {
+      let prevIndex = queueIndex - 1;
+      if (prevIndex < 0) prevIndex = queue.length - 1;
+      setQueueIndex(prevIndex);
+      playSong(queue[prevIndex]);
+    }
+  };
+
+  const seekTo = (time) => {
+    audioRef.current.currentTime = time;
+    setCurrentTime(time);
+  };
+
+  const changeVolume = (newVolume) => {
+    audioRef.current.volume = newVolume;
+    setVolume(newVolume);
+  };
+
+  const toggleShuffle = () => {
+    setShuffle(!shuffle);
+  };
+
+  const toggleRepeat = () => {
+    const modes = ['off', 'all', 'one'];
+    const currentIndex = modes.indexOf(repeat);
+    const nextIndex = (currentIndex + 1) % modes.length;
+    setRepeat(modes[nextIndex]);
+  };
+
+  const toggleLike = (songId) => {
+    setSongs(prevSongs => 
+      prevSongs.map(s => 
+        s.id === songId ? { ...s, liked: !s.liked } : s
+      )
+    );
+  };
+
+  const createPlaylist = (name, description) => {
+    const newPlaylist = {
+      id: `pl${Date.now()}`,
+      name,
+      description,
+      coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
+      songs: [],
+      createdDate: new Date().toISOString().split('T')[0]
+    };
+    setPlaylists([...playlists, newPlaylist]);
+    return newPlaylist;
+  };
+
+  const addToPlaylist = (playlistId, songId) => {
+    setPlaylists(prevPlaylists =>
+      prevPlaylists.map(pl =>
+        pl.id === playlistId && !pl.songs.includes(songId)
+          ? { ...pl, songs: [...pl.songs, songId] }
+          : pl
+      )
+    );
+  };
+
+  const removeFromPlaylist = (playlistId, songId) => {
+    setPlaylists(prevPlaylists =>
+      prevPlaylists.map(pl =>
+        pl.id === playlistId
+          ? { ...pl, songs: pl.songs.filter(id => id !== songId) }
+          : pl
+      )
+    );
+  };
+
+  const deletePlaylist = (playlistId) => {
+    setPlaylists(prevPlaylists => prevPlaylists.filter(pl => pl.id !== playlistId));
+  };
+
+  const getLikedSongs = () => {
+    return songs.filter(song => song.liked);
+  };
+
+  const getSongById = (id) => {
+    return songs.find(song => song.id === id);
+  };
+
+  const value = {
+    songs,
+    playlists,
+    artists,
+    albums,
+    currentSong,
+    isPlaying,
+    currentTime,
+    duration,
+    volume,
+    queue,
+    shuffle,
+    repeat,
+    playSong,
+    togglePlay,
+    playNext,
+    playPrevious,
+    seekTo,
+    changeVolume,
+    toggleShuffle,
+    toggleRepeat,
+    toggleLike,
+    createPlaylist,
+    addToPlaylist,
+    removeFromPlaylist,
+    deletePlaylist,
+    getLikedSongs,
+    getSongById,
+    setSongs
+  };
+
+  return <MusicContext.Provider value={value}>{children}</MusicContext.Provider>;
+};

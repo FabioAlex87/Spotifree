@@ -1,0 +1,142 @@
+// Mock data for Spotify clone
+
+export const mockSongs = [
+  {
+    id: '1',
+    title: 'Sample Song 1',
+    artist: 'Artist One',
+    album: 'Album Alpha',
+    duration: 215,
+    coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
+    audioUrl: '',
+    liked: false,
+    addedDate: '2024-01-15'
+  },
+  {
+    id: '2',
+    title: 'Sample Song 2',
+    artist: 'Artist Two',
+    album: 'Album Beta',
+    duration: 198,
+    coverArt: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
+    audioUrl: '',
+    liked: true,
+    addedDate: '2024-02-20'
+  },
+  {
+    id: '3',
+    title: 'Sample Song 3',
+    artist: 'Artist One',
+    album: 'Album Alpha',
+    duration: 243,
+    coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
+    audioUrl: '',
+    liked: false,
+    addedDate: '2024-03-10'
+  },
+  {
+    id: '4',
+    title: 'Sample Song 4',
+    artist: 'Artist Three',
+    album: 'Album Gamma',
+    duration: 187,
+    coverArt: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop',
+    audioUrl: '',
+    liked: true,
+    addedDate: '2024-01-25'
+  },
+  {
+    id: '5',
+    title: 'Sample Song 5',
+    artist: 'Artist Two',
+    album: 'Album Delta',
+    duration: 220,
+    coverArt: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=300&h=300&fit=crop',
+    audioUrl: '',
+    liked: false,
+    addedDate: '2024-02-14'
+  }
+];
+
+export const mockPlaylists = [
+  {
+    id: 'pl1',
+    name: 'My Favorites',
+    description: 'My top picks',
+    coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
+    songs: ['1', '2', '4'],
+    createdDate: '2024-01-01'
+  },
+  {
+    id: 'pl2',
+    name: 'Workout Mix',
+    description: 'High energy tracks',
+    coverArt: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
+    songs: ['3', '5'],
+    createdDate: '2024-02-01'
+  },
+  {
+    id: 'pl3',
+    name: 'Chill Vibes',
+    description: 'Relaxing tunes',
+    coverArt: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop',
+    songs: ['2', '3'],
+    createdDate: '2024-03-01'
+  }
+];
+
+export const mockArtists = [
+  {
+    id: 'ar1',
+    name: 'Artist One',
+    coverArt: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
+    songs: ['1', '3']
+  },
+  {
+    id: 'ar2',
+    name: 'Artist Two',
+    coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
+    songs: ['2', '5']
+  },
+  {
+    id: 'ar3',
+    name: 'Artist Three',
+    coverArt: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop',
+    songs: ['4']
+  }
+];
+
+export const mockAlbums = [
+  {
+    id: 'alb1',
+    name: 'Album Alpha',
+    artist: 'Artist One',
+    coverArt: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop',
+    songs: ['1', '3'],
+    releaseDate: '2024-01-01'
+  },
+  {
+    id: 'alb2',
+    name: 'Album Beta',
+    artist: 'Artist Two',
+    coverArt: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop',
+    songs: ['2'],
+    releaseDate: '2024-02-01'
+  },
+  {
+    id: 'alb3',
+    name: 'Album Gamma',
+    artist: 'Artist Three',
+    coverArt: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&h=300&fit=crop',
+    songs: ['4'],
+    releaseDate: '2024-03-01'
+  },
+  {
+    id: 'alb4',
+    name: 'Album Delta',
+    artist: 'Artist Two',
+    coverArt: 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=300&h=300&fit=crop',
+    songs: ['5'],
+    releaseDate: '2024-02-15'
+  }
+];
