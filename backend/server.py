@@ -164,7 +164,7 @@ async def get_playlist(playlist_id: str):
     playlist = await db.playlists.find_one({"_id": ObjectId(playlist_id)})
     if not playlist:
         raise HTTPException(status_code=404, detail="Lista de reprodução não encontrada")
-    return Playlist(**{**playlist, "_id": str(playlist["_id"])})
+    return Playlist(**{**playlist, "_id": str(playlist["_id"]), "id": str(playlist["_id"])})
 
 @api_router.put("/playlists/{playlist_id}", response_model=Playlist)
 async def update_playlist(playlist_id: str, update: PlaylistUpdate):
