@@ -75,6 +75,7 @@ async def upload_songs(files: List[UploadFile] = File(...)):
         
         result = await db.songs.insert_one(song_data)
         song_data["_id"] = str(result.inserted_id)
+        song_data["id"] = str(result.inserted_id)
         uploaded_songs.append(Song(**song_data))
     
     return uploaded_songs
