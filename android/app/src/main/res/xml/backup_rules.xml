@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Local song library is device-specific (content URIs), so it is excluded from backup -->
+    <exclude domain="database" path="spotifree.db" />
+</full-backup-content>
