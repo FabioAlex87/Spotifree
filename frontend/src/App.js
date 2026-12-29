@@ -17,7 +17,7 @@ function App() {
   return (
     <MusicProvider>
       <div className="App h-screen flex flex-col bg-black">
-        <BrowserRouter>
+        <BrowserRouter basename={process.env.PUBLIC_URL || ''}>
           <div className="flex flex-1 overflow-hidden">
             <Sidebar />
             <Routes>
