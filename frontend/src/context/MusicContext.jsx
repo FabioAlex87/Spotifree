@@ -1,8 +1,25 @@
-import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
+import React, { createContext, useContext, useState, useRef, useEffect, useCallback } from 'react';
 import axios from 'axios';
+import { toast } from 'sonner';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://127.0.0.1:8000';
 const API = `${BACKEND_URL}/api`;
+
+const DEFAULT_COVER_SVG =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1db954"/>
+          <stop offset="100%" stop-color="#191414"/>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="300" fill="url(#g)"/>
+      <circle cx="150" cy="150" r="56" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="10"/>
+      <circle cx="150" cy="150" r="16" fill="rgba(255,255,255,0.85)"/>
+    </svg>`
+  );
 
 const MusicContext = createContext();
 
@@ -31,59 +48,121 @@ export const MusicProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const audioRef = useRef(new Audio());
 
-  // Fetch initial data
-  useEffect(() => {
-    fetchSongs();
-    fetchPlaylists();
-    fetchAlbums();
-    fetchArtists();
-  }, []);
-
-  const fetchSongs = async () => {
+  const fetchSongs = useCallback(async () => {
     try {
       const response = await axios.get(`${API}/songs`);
-      // Map _id to id for consistency
-      const songsWithId = response.data.map(song => ({
+      const songsWithId = response.data.map((song) => ({
         ...song,
-        id: song._id || song.id
+        id: song._id || song.id,
       }));
       setSongs(songsWithId);
     } catch (error) {
       console.error('Error fetching songs:', error);
     }
-  };
+  }, []);
 
-  const fetchPlaylists = async () => {
+  const fetchPlaylists = useCallback(async () => {
     try {
       const response = await axios.get(`${API}/playlists`);
-      // Map _id to id for consistency
-      const playlistsWithId = response.data.map(pl => ({
+      const playlistsWithId = response.data.map((pl) => ({
         ...pl,
-        id: pl._id || pl.id
+        id: pl._id || pl.id,
       }));
       setPlaylists(playlistsWithId);
     } catch (error) {
       console.error('Error fetching playlists:', error);
     }
-  };
+  }, []);
 
-  const fetchAlbums = async () => {
+  const fetchAlbums = useCallback(async () => {
     try {
       const response = await axios.get(`${API}/albums`);
       setAlbums(response.data);
     } catch (error) {
       console.error('Error fetching albums:', error);
     }
-  };
+  }, []);
 
-  const fetchArtists = async () => {
+  const fetchArtists = useCallback(async () => {
     try {
       const response = await axios.get(`${API}/artists`);
       setArtists(response.data);
     } catch (error) {
       console.error('Error fetching artists:', error);
     }
-  };
+  }, []);
+
+  const refreshAll = useCallback(async () => {
+    await Promise.all([fetchSongs(), fetchPlaylists(), fetchAlbums(), fetchArtists()]);
+  }, [fetchSongs, fetchPlaylists, fetchAlbums, fetchArtists]);
+
+  useEffect(() => {
+    refreshAll();
+  }, [refreshAll]);
+
+  const playSong = useCallback((song, newQueue = null) => {
+    if (!song) return;
+    if (newQueue) {
+      setQueue(newQueue);
+      const index = newQueue.findIndex((s) => (s.id || s._id) === (song.id || song._id));
+      setQueueIndex(index >= 0 ? index : 0);
+    }
+    setCurrentSong(song);
+    const audioUrl = song.audioFile ? `${API}/audio/${song.audioFile}` : '';
+    audioRef.current.src = audioUrl;
+    audioRef.current.play().catch((err) => {
+      console.error('Play error:', err);
+      toast.error('Não foi possível reproduzir esta música.');
+    });
+    setIsPlaying(true);
+  }, []);
+
+  const togglePlay = useCallback(() => {
+    if (!currentSong) return;
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current.play().catch((err) => console.error('Play error:', err));
+      setIsPlaying(true);
+    }
+  }, [currentSong, isPlaying]);
+
+  const playNext = useCallback(() => {
+    if (queue.length === 0) return;
+
+    let nextIndex;
+    if (shuffle && queue.length > 1) {
+      do {
+        nextIndex = Math.floor(Math.random() * queue.length);
+      } while (nextIndex === queueIndex);
+    } else {
+      nextIndex = queueIndex + 1;
+      if (nextIndex >= queue.length) {
+        if (repeat === 'all') {
+          nextIndex = 0;
+        } else {
+          setIsPlaying(false);
+          return;
+        }
+      }
+    }
+
+    setQueueIndex(nextIndex);
+    playSong(queue[nextIndex]);
+  }, [queue, queueIndex, shuffle, repeat, playSong]);
+
+  const playPrevious = useCallback(() => {
+    if (queue.length === 0) return;
+    if (currentTime > 3) {
+      audioRef.current.currentTime = 0;
+    } else {
+      let prevIndex = queueIndex - 1;
+      if (prevIndex < 0) prevIndex = queue.length - 1;
+      setQueueIndex(prevIndex);
+      playSong(queue[prevIndex]);
+    }
+  }, [queue, queueIndex, currentTime, playSong]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -94,7 +173,7 @@ export const MusicProvider = ({ children }) => {
     const handleEnded = () => {
       if (repeat === 'one') {
         audio.currentTime = 0;
-        audio.play();
+        audio.play().catch(() => {});
       } else {
         playNext();
       }
@@ -109,59 +188,23 @@ export const MusicProvider = ({ children }) => {
       audio.removeEventListener('loadedmetadata', updateDuration);
       audio.removeEventListener('ended', handleEnded);
     };
-  }, [repeat, queue, queueIndex, volume]);
+  }, [repeat, volume, playNext]);
 
-  const playSong = (song, newQueue = null) => {
-    console.log('playSong called with song:', song);
-    console.log('Song audioFile:', song.audioFile);
-    if (newQueue) {
-      setQueue(newQueue);
-      const index = newQueue.findIndex(s => (s.id || s._id) === (song.id || song._id));
-      setQueueIndex(index >= 0 ? index : 0);
-    }
-    setCurrentSong(song);
-    const audioUrl = song.audioFile ? `${API}/audio/${song.audioFile}` : '';
-    console.log('Audio URL:', audioUrl);
-    audioRef.current.src = audioUrl;
-    audioRef.current.play().catch(err => console.log('Play error:', err));
-    setIsPlaying(true);
-  };
-
-  const togglePlay = () => {
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play().catch(err => console.log('Play error:', err));
-    }
-    setIsPlaying(!isPlaying);
-  };
-
-  const playNext = () => {
-    if (queue.length === 0) return;
-    let nextIndex = queueIndex + 1;
-    if (nextIndex >= queue.length) {
-      if (repeat === 'all') {
-        nextIndex = 0;
-      } else {
-        setIsPlaying(false);
-        return;
+  // Spacebar shortcut for play/pause when not typing
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.code === 'Space') {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON') return;
+        if (currentSong) {
+          e.preventDefault();
+          togglePlay();
+        }
       }
-    }
-    setQueueIndex(nextIndex);
-    playSong(queue[nextIndex]);
-  };
-
-  const playPrevious = () => {
-    if (queue.length === 0) return;
-    if (currentTime > 3) {
-      audioRef.current.currentTime = 0;
-    } else {
-      let prevIndex = queueIndex - 1;
-      if (prevIndex < 0) prevIndex = queue.length - 1;
-      setQueueIndex(prevIndex);
-      playSong(queue[prevIndex]);
-    }
-  };
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [currentSong, togglePlay]);
 
   const seekTo = (time) => {
     audioRef.current.currentTime = time;
@@ -174,7 +217,7 @@ export const MusicProvider = ({ children }) => {
   };
 
   const toggleShuffle = () => {
-    setShuffle(!shuffle);
+    setShuffle((prev) => !prev);
   };
 
   const toggleRepeat = () => {
@@ -187,48 +230,109 @@ export const MusicProvider = ({ children }) => {
   const toggleLike = async (songId) => {
     try {
       const response = await axios.put(`${API}/songs/${songId}/like`);
-      setSongs(prevSongs => 
-        prevSongs.map(s => 
+      setSongs((prevSongs) =>
+        prevSongs.map((s) =>
           s.id === songId ? { ...s, liked: response.data.liked } : s
         )
       );
-      // Update current song if it's the one being liked
       if (currentSong && currentSong.id === songId) {
         setCurrentSong({ ...currentSong, liked: response.data.liked });
       }
     } catch (error) {
       console.error('Error toggling like:', error);
+      toast.error('Erro ao atualizar favoritos.');
     }
   };
 
-  const uploadSongs = async (files) => {
+  const uploadSongs = async (files, playlistId = null) => {
+    const mp3Files = Array.from(files).filter((file) =>
+      file.name.toLowerCase().endsWith('.mp3')
+    );
+    if (mp3Files.length === 0) {
+      toast.error('Selecione pelo menos um ficheiro .mp3 válido.');
+      return [];
+    }
+
     setLoading(true);
     const formData = new FormData();
-    Array.from(files).forEach(file => {
+    mp3Files.forEach((file) => {
       formData.append('files', file);
     });
+    if (playlistId) {
+      formData.append('playlist_id', playlistId);
+    }
 
     try {
-      await axios.post(`${API}/songs/upload`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' }
+      const response = await axios.post(`${API}/songs/upload`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
       });
-      await fetchSongs();
-      await fetchAlbums();
-      await fetchArtists();
+      await refreshAll();
+      toast.success(`${response.data.length} música(s) adicionada(s)!`);
+      return response.data;
     } catch (error) {
+      const detail = error.response?.data?.detail || 'Erro ao carregar ficheiros MP3.';
+      toast.error(detail);
       console.error('Error uploading songs:', error);
+      return [];
     } finally {
       setLoading(false);
     }
   };
 
-  const createPlaylist = async (name, description) => {
+  const updateSong = async (songId, updates) => {
+    try {
+      const response = await axios.put(`${API}/songs/${songId}`, updates);
+      await refreshAll();
+      if (currentSong && currentSong.id === songId) {
+        setCurrentSong({ ...currentSong, ...response.data });
+      }
+      toast.success('Música atualizada!');
+      return response.data;
+    } catch (error) {
+      toast.error('Erro ao atualizar música.');
+      console.error('Error updating song:', error);
+    }
+  };
+
+  const deleteSong = async (songId) => {
+    try {
+      await axios.delete(`${API}/songs/${songId}`);
+      if (currentSong && currentSong.id === songId) {
+        audioRef.current.pause();
+        audioRef.current.src = '';
+        setCurrentSong(null);
+        setIsPlaying(false);
+      }
+      setQueue((prev) => prev.filter((s) => s.id !== songId));
+      await refreshAll();
+      toast.success('Música eliminada.');
+    } catch (error) {
+      toast.error('Erro ao eliminar música.');
+      console.error('Error deleting song:', error);
+    }
+  };
+
+  const createPlaylist = async (name, description = '') => {
     try {
       const response = await axios.post(`${API}/playlists`, { name, description });
       await fetchPlaylists();
+      toast.success(`Lista "${name}" criada!`);
       return response.data;
     } catch (error) {
+      toast.error('Erro ao criar lista de reprodução.');
       console.error('Error creating playlist:', error);
+    }
+  };
+
+  const updatePlaylist = async (playlistId, updates) => {
+    try {
+      const response = await axios.put(`${API}/playlists/${playlistId}`, updates);
+      await fetchPlaylists();
+      toast.success('Lista de reprodução atualizada!');
+      return response.data;
+    } catch (error) {
+      toast.error('Erro ao atualizar lista de reprodução.');
+      console.error('Error updating playlist:', error);
     }
   };
 
@@ -236,8 +340,23 @@ export const MusicProvider = ({ children }) => {
     try {
       await axios.post(`${API}/playlists/${playlistId}/songs/${songId}`);
       await fetchPlaylists();
+      toast.success('Música adicionada à lista!');
     } catch (error) {
+      toast.error('Erro ao adicionar música à lista.');
       console.error('Error adding to playlist:', error);
+    }
+  };
+
+  const addSongsBulkToPlaylist = async (playlistId, songIds) => {
+    try {
+      const response = await axios.post(`${API}/playlists/${playlistId}/songs/bulk`, {
+        song_ids: songIds,
+      });
+      await fetchPlaylists();
+      toast.success(response.data.message || 'Músicas adicionadas!');
+    } catch (error) {
+      toast.error('Erro ao adicionar músicas à lista.');
+      console.error('Error bulk adding to playlist:', error);
     }
   };
 
@@ -245,7 +364,9 @@ export const MusicProvider = ({ children }) => {
     try {
       await axios.delete(`${API}/playlists/${playlistId}/songs/${songId}`);
       await fetchPlaylists();
+      toast.success('Música removida da lista.');
     } catch (error) {
+      toast.error('Erro ao remover música da lista.');
       console.error('Error removing from playlist:', error);
     }
   };
@@ -254,21 +375,23 @@ export const MusicProvider = ({ children }) => {
     try {
       await axios.delete(`${API}/playlists/${playlistId}`);
       await fetchPlaylists();
+      toast.success('Lista de reprodução eliminada.');
     } catch (error) {
+      toast.error('Erro ao eliminar lista de reprodução.');
       console.error('Error deleting playlist:', error);
     }
   };
 
-  const getLikedSongs = () => {
-    return songs.filter(song => song.liked);
-  };
+  const getLikedSongs = () => songs.filter((song) => song.liked);
 
-  const getSongById = (id) => {
-    return songs.find(song => song.id === id);
-  };
+  const getSongById = (id) => songs.find((song) => song.id === id);
 
   const getCoverUrl = (coverArt) => {
-    return coverArt ? `${API}/covers/${coverArt}` : 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop';
+    if (!coverArt) return DEFAULT_COVER_SVG;
+    if (coverArt.startsWith('http://') || coverArt.startsWith('https://') || coverArt.startsWith('data:')) {
+      return coverArt;
+    }
+    return `${API}/covers/${coverArt}`;
   };
 
   const value = {
@@ -295,8 +418,12 @@ export const MusicProvider = ({ children }) => {
     toggleRepeat,
     toggleLike,
     uploadSongs,
+    updateSong,
+    deleteSong,
     createPlaylist,
+    updatePlaylist,
     addToPlaylist,
+    addSongsBulkToPlaylist,
     removeFromPlaylist,
     deletePlaylist,
     getLikedSongs,
@@ -304,7 +431,7 @@ export const MusicProvider = ({ children }) => {
     getCoverUrl,
     fetchSongs,
     fetchPlaylists,
-    setSongs
+    setSongs,
   };
 
   return <MusicContext.Provider value={value}>{children}</MusicContext.Provider>;

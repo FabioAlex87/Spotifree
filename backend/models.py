@@ -1,81 +1,73 @@
-from pydantic import BaseModel, Field
-from typing import List, Optional
 from datetime import datetime
-from bson import ObjectId
+from typing import List, Optional
+from pydantic import BaseModel, ConfigDict, Field
 
-class PyObjectId(ObjectId):
-    @classmethod
-    def __get_validators__(cls):
-        yield cls.validate
-
-    @classmethod
-    def validate(cls, v):
-        if not ObjectId.is_valid(v):
-            raise ValueError("Invalid objectid")
-        return ObjectId(v)
-
-    @classmethod
-    def __modify_schema__(cls, field_schema):
-        field_schema.update(type="string")
 
 class SongBase(BaseModel):
-    title: str
-    artist: str
-    album: str
-    duration: int  # in seconds
+    title: str = Field(..., min_length=1, max_length=200)
+    artist: str = Field(..., min_length=1, max_length=200)
+    album: str = Field(..., min_length=1, max_length=200)
+    duration: int = Field(default=0, ge=0)
     coverArt: Optional[str] = None
     audioFile: str
     liked: bool = False
-    addedDate: str = Field(default_factory=lambda: datetime.now().strftime('%Y-%m-%d'))
+    addedDate: str = Field(default_factory=lambda: datetime.now().strftime("%Y-%m-%d"))
+
 
 class Song(SongBase):
-    id: str = Field(alias="_id")
+    model_config = ConfigDict(populate_by_name=True)
+    id: str
 
-    class Config:
-        populate_by_name = True
-        json_encoders = {ObjectId: str}
 
 class SongCreate(SongBase):
     pass
 
+
 class SongUpdate(BaseModel):
-    title: Optional[str] = None
-    artist: Optional[str] = None
-    album: Optional[str] = None
+    title: Optional[str] = Field(default=None, min_length=1, max_length=200)
+    artist: Optional[str] = Field(default=None, min_length=1, max_length=200)
+    album: Optional[str] = Field(default=None, min_length=1, max_length=200)
     liked: Optional[bool] = None
 
+
 class PlaylistBase(BaseModel):
-    name: str
-    description: Optional[str] = ""
+    name: str = Field(..., min_length=1, max_length=120)
+    description: Optional[str] = Field(default="", max_length=500)
     coverArt: Optional[str] = None
-    songs: List[str] = []
-    createdDate: str = Field(default_factory=lambda: datetime.now().strftime('%Y-%m-%d'))
+    songs: List[str] = Field(default_factory=list)
+    createdDate: str = Field(default_factory=lambda: datetime.now().strftime("%Y-%m-%d"))
+
 
 class Playlist(PlaylistBase):
-    id: str = Field(alias="_id")
+    model_config = ConfigDict(populate_by_name=True)
+    id: str
 
-    class Config:
-        populate_by_name = True
-        json_encoders = {ObjectId: str}
 
 class PlaylistCreate(BaseModel):
-    name: str
-    description: Optional[str] = ""
+    name: str = Field(..., min_length=1, max_length=120)
+    description: Optional[str] = Field(default="", max_length=500)
+
 
 class PlaylistUpdate(BaseModel):
-    name: Optional[str] = None
-    description: Optional[str] = None
+    name: Optional[str] = Field(default=None, min_length=1, max_length=120)
+    description: Optional[str] = Field(default=None, max_length=500)
+
+
+class PlaylistBulkAdd(BaseModel):
+    song_ids: List[str] = Field(..., min_length=1, max_length=500)
+
 
 class Album(BaseModel):
     id: str
     name: str
     artist: str
     coverArt: Optional[str] = None
-    songs: List[str] = []
+    songs: List[str] = Field(default_factory=list)
     releaseDate: Optional[str] = None
+
 
 class Artist(BaseModel):
     id: str
     name: str
     coverArt: Optional[str] = None
-    songs: List[str] = []
+    songs: List[str] = Field(default_factory=list)
