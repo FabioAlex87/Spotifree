@@ -7,7 +7,7 @@ import { Button } from '../components/ui/button';
 
 const AlbumDetail = () => {
   const { id } = useParams();
-  const { albums, getSongById, playSong } = useMusicContext();
+  const { albums, getSongById, playSong, getCoverUrl } = useMusicContext();
 
   const album = albums.find((alb) => alb.id === id);
 
@@ -37,7 +37,7 @@ const AlbumDetail = () => {
       <div className="bg-gradient-to-b from-purple-900/60 to-zinc-900/20 p-8">
         <div className="flex items-end gap-6">
           <img
-            src={album.coverArt}
+            src={getCoverUrl(album.coverArt)}
             alt={album.name}
             className="w-56 h-56 rounded shadow-2xl object-cover"
           />

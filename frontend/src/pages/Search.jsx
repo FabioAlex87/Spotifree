@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Search as SearchIcon } from 'lucide-react';
 import { useMusicContext } from '../context/MusicContext';
 import TrackList from '../components/TrackList';
 import { Input } from '../components/ui/input';
 
 const Search = () => {
-  const { songs, playlists, albums, artists } = useMusicContext();
+  const navigate = useNavigate();
+  const { songs, playlists, albums, artists, getCoverUrl } = useMusicContext();
   const [query, setQuery] = useState('');
 
   const filteredSongs = songs.filter(
@@ -57,15 +59,15 @@ const Search = () => {
             {filteredPlaylists.length > 0 && (
               <div className="mb-8">
                 <h2 className="text-2xl font-bold mb-4">Listas de Reprodução</h2>
-                <div className="grid grid-cols-5 gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
                   {filteredPlaylists.map((playlist) => (
                     <div
                       key={playlist.id}
                       className="bg-zinc-900/40 hover:bg-zinc-800 p-4 rounded-lg transition-all cursor-pointer"
-                      onClick={() => window.location.href = `/playlist/${playlist.id}`}
+                      onClick={() => navigate(`/playlist/${playlist.id}`)}
                     >
                       <img
-                        src={playlist.coverArt}
+                        src={getCoverUrl(playlist.coverArt)}
                         alt={playlist.name}
                         className="w-full aspect-square object-cover rounded-md mb-4"
                       />
@@ -81,15 +83,15 @@ const Search = () => {
             {filteredAlbums.length > 0 && (
               <div className="mb-8">
                 <h2 className="text-2xl font-bold mb-4">Álbuns</h2>
-                <div className="grid grid-cols-5 gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
                   {filteredAlbums.map((album) => (
                     <div
                       key={album.id}
                       className="bg-zinc-900/40 hover:bg-zinc-800 p-4 rounded-lg transition-all cursor-pointer"
-                      onClick={() => window.location.href = `/album/${album.id}`}
+                      onClick={() => navigate(`/album/${album.id}`)}
                     >
                       <img
-                        src={album.coverArt}
+                        src={getCoverUrl(album.coverArt)}
                         alt={album.name}
                         className="w-full aspect-square object-cover rounded-md mb-4"
                       />
@@ -105,15 +107,15 @@ const Search = () => {
             {filteredArtists.length > 0 && (
               <div className="mb-8">
                 <h2 className="text-2xl font-bold mb-4">Artistas</h2>
-                <div className="grid grid-cols-5 gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
                   {filteredArtists.map((artist) => (
                     <div
                       key={artist.id}
                       className="bg-zinc-900/40 hover:bg-zinc-800 p-4 rounded-lg transition-all cursor-pointer"
-                      onClick={() => window.location.href = `/artist/${artist.id}`}
+                      onClick={() => navigate(`/artist/${artist.id}`)}
                     >
                       <img
-                        src={artist.coverArt}
+                        src={getCoverUrl(artist.coverArt)}
                         alt={artist.name}
                         className="w-full aspect-square object-cover rounded-full mb-4"
                       />
