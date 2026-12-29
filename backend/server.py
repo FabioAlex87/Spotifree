@@ -57,8 +57,8 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="Spotifree Local API", version="2.0.0", lifespan=lifespan)
 api_router = APIRouter(prefix="/api")
 
-# Restrict CORS to local PC origins by default
-_default_origins = "http://localhost:3000,http://127.0.0.1:3000"
+# Restrict CORS to local PC origins (and GitHub Pages UI) by default
+_default_origins = "http://localhost:3000,http://127.0.0.1:3000,https://fabioalex87.github.io"
 _cors_origins = [
     origin.strip()
     for origin in os.environ.get("CORS_ORIGINS", _default_origins).split(",")
